@@ -1,0 +1,141 @@
+/* Importando uma fonte moderna do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    /* Usando a imagem ilustrativa de viagem como fundo */
+    background: url('image_20b9cd.jpg') center/cover no-repeat fixed;
+    background-color: #dceef4; /* Cor de backup caso a imagem falhe */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+main {
+    background-color: rgba(255, 255, 255, 0.95);
+    /* Usando o mapa do Brasil como marca d'água bem suave */
+    background-image: url('image_20ba09.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 80%;
+    background-blend-mode: overlay; /* Mistura a imagem com o fundo branco */
+    
+    width: 100%;
+    max-width: 450px;
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Um detalhe visual no topo do card (linha laranja do pino de mapa) */
+main::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: #f7931e; /* Laranja inspirado na image_20b709.png */
+}
+
+h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+/* O header com o botão de limpar */
+form header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+#btLimpar {
+    background: transparent;
+    color: #7f8c8d;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+#btLimpar:hover {
+    color: #e74c3c;
+}
+
+/* Estilização dos campos e rótulos */
+form {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1; /* Garante que fique acima da marca d'água */
+}
+
+label {
+    font-size: 0.9rem;
+    color: #34495e;
+    font-weight: 500;
+    margin-bottom: 5px;
+    margin-top: 12px;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #2c3e50;
+    background-color: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s ease;
+}
+
+/* Quando clica no campo, ele ganha o destaque laranja */
+input:focus {
+    outline: none;
+    border-color: #f7931e;
+    box-shadow: 0 0 0 3px rgba(247, 147, 30, 0.2);
+}
+
+/* Esconde as setinhas do input type="number" */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+
+/* Botão principal de Cadastrar */
+#btCadastrar {
+    margin-top: 30px;
+    padding: 14px;
+    background-color: #f7931e; /* Laranja do pino */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    box-shadow: 0 4px 10px rgba(247, 147, 30, 0.3);
+}
+
+#btCadastrar:hover {
+    background-color: #e67e22;
+}
+
+#btCadastrar:active {
+    transform: scale(0.98);
+}
