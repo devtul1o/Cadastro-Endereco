@@ -1,3 +1,16 @@
+const salvarEndereco = () => {
+    const endereco = {
+            cep: document.getElementById('cep').value,
+            logradouro: document.getElementById('logradouro').value,
+            bairro: document.getElementById('bairro').value,
+            localidade: document.getElementById('cidade').value,
+            uf: document.getElementById('estado').value,
+            numero: document.getElementById('numero').value
+        };
+
+        localStorage.setItem('endereco', JSON.stringify(endereco));
+    };
+
 const carregarEndereco = () => {
     if (localStorage.getItem('endereco')) {
         const endereco = JSON.parse(localStorage.getItem('endereco'));
@@ -33,6 +46,9 @@ document.getElementById('cep').addEventListener('blur', (evento) => {
                 document.getElementById('bairro').value = dados.bairro;
                 document.getElementById('cidade').value = dados.localidade;
                 document.getElementById('estado').value = dados.uf;
+
+                salvarEndereco();
+
             } else {
                 console.error('CEP não encontrado');
             }
@@ -45,20 +61,17 @@ document.getElementById('cep').addEventListener('blur', (evento) => {
 document.getElementById('btCadastrar').addEventListener('click', (e) => {
     e.preventDefault();
 
-    const endereco = {
-        cep: document.getElementById('cep').value,
-        logradouro: document.getElementById('logradouro').value,
-        bairro: document.getElementById('bairro').value,
-        localidade: document.getElementById('cidade').value,
-        uf: document.getElementById('estado').value,
-        numero: document.getElementById('numero').value
-    }
-
-    localStorage.setItem('endereco', JSON.stringify(endereco));
+    salvarEndereco();
     alert('Endereço cadastrado com sucesso!');
 });
 
 document.getElementById('btLimpar').addEventListener('click', () => {
     localStorage.removeItem('endereco');
     window.location.reload();
+});
+
+const campos = ['cep', 'logradouro', 'bairro', 'cidade', 'estado', 'numero'];
+
+campos.forEach(id => {
+    document.getElementById(id).addEventListener('input', salvarEndereco);
 });
